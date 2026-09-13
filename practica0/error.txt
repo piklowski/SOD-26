@@ -1,0 +1,1 @@
+bash: cd: noexiste: Nie ma takiego pliku ani katalogu
