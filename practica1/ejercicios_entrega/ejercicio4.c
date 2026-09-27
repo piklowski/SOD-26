@@ -16,8 +16,8 @@ int main(){
   int suma;
   float media;
   
-  int shmid = shmget(IPC_PRIVATE, 10 * sizeof(int), IPC_CREAT | 0666);
-    if (shmid == -1) {
+  int shmid=shmget(IPC_PRIVATE,10*sizeof(int), IPC_CREAT | 0666);
+    if(shmid== -1) {
         perror("Error en shmget");
         exit(1);
     }
@@ -36,7 +36,7 @@ int main(){
       printf("Soy el hijo (%d): los numeros generados son: ", getpid());
       
       for(int i=0; i<10; i++){
-          memoria_compartida[i] = rand() % 100;
+          memoria_compartida[i] = rand()%100;
           printf("%d", memoria_compartida[i]);
           
           if(i<9){
