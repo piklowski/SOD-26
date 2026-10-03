@@ -25,7 +25,7 @@ elif [ "$1" = "-p" ]; then
 
 	ps aux --sort=-%mem | grep "$PATRON"
 
-#4) Guarde los errores del log del sistema en un fichero dado ( -e error.txt)
+#4) Guarde los errores del log del sistema en un fichero dado (-e error.txt)
 
 elif [ "$1" = "-e" ]; then
 	dmesg | grep error > $2

@@ -7,7 +7,7 @@
 
 
 void handler(int senal) {
-    // No requiere codigo interno
+    //vacio.
 }
 
 int main(int cant, char *arg[]) {

@@ -7,7 +7,7 @@
 
 //NO USAR FOPEN() !!!
 //write() devuelve la cantidad de bytes escritos. 
-//read devuelve la cantidad de bytes que ha leido.
+//read() devuelve la cantidad de bytes que ha leido.
  
 //=======================================================
 
