@@ -10,7 +10,7 @@
 #define PORT 9999
 
 void procesar(int socket_cliente){
-    
+
     //variables auxiliares para captar el nombre del archivo.
     char archivo[256];
     char protocolo[100];
@@ -46,13 +46,13 @@ void procesar(int socket_cliente){
     
     //si el archivo no existe:
     if(fd_archivo==-1){
-        printf("ERROR: No se pudo abrir '%s'. Enviando error 404.\n", archivo);
+        printf("Error: No se pudo abrir '%s'. Enviando error 404.\n", archivo);
         write(socket_cliente, error404, strlen(error404));
         close(socket_cliente);
         exit(0);
     }
     
-    printf("EXITO: Archivo abierto correctamente. Enviando HTML...\n");
+    printf("Exito: Archivo abierto correctamente. Enviando HTML...\n");
     
     //avisamos al cliente si ha salido bien.
     write(socket_cliente, respuesta, strlen(respuesta));
