@@ -31,7 +31,7 @@ void procesar(int socket_cliente){
         perror("Error al leer mensaje del cliente.");
         exit(1);
     }
-    
+
     //terminamos la cadena. 
     buffer[control_read] = '\0';
     
