@@ -1,0 +1,13 @@
+Explicar de que va el proyecto para la defensa. 
+Repasar fetch para la defensa. Como llama uno al otro. 
+Saber como estan disenadas las bases de datos. Los servicios apuntan a dos distintas bases de datos. 
+
+mongodb -> servidor bd
+compass -> cliente bd (ver el estado de bd)
+postman -> cliente http (probar los request para ver si todo va funcionando)
+docker -> permite dokerizar (meter en contenedores (maquinas virtuales) que comparten kernel comun) los microservicios. No dependen de maquina de fuera sino del contenido de los contenedores. Servicio se este ejecutnado dentro del contenedor, no dentro del ordenador (usando docker). 
+
+no pregunta codigo, pregunta la estructura de la practica. 
+
+
+Terminar orquestador: conectarse a adquisitor fetcha adquisitio, usar estos datos para hacer fetch prediction.
