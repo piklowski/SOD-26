@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Energy · Predicción</title>
+
+        <!-- Bootstrap 5.3.8 CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRI14kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkulAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+
+        <style>
+            :root {
+                --bg: #fafafa;
+                --surface: #ffffff;
+                --text-main: #111827;
+                --text-muted: #6b7280;
+                --border: #e5e7eb;
+                --accent: #111827;
+            }
+
+            body {
+                background-color: var(--bg);
+                color: var(--text-main);
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+                    Roboto, sans-serif;
+                -webkit-font-smoothing: antialiased;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+            }
+
+            .app-shell {
+                width: 100%;
+                max-width: 460px;
+            }
+
+            .minimal-card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 20px;
+                padding: 2.5rem 2rem;
+                box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.06);
+            }
+
+            .eyebrow {
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--text-muted);
+            }
+
+            .metric-area {
+                min-height: 150px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                margin: 1.75rem 0;
+            }
+
+            .metric-number {
+                font-size: 4rem;
+                font-weight: 700;
+                letter-spacing: -0.04em;
+                line-height: 1;
+                color: var(--text-main);
+                font-variant-numeric: tabular-nums;
+            }
+
+            .metric-placeholder {
+                font-size: 3rem;
+                font-weight: 300;
+                color: #d1d5db;
+                letter-spacing: 0.1em;
+            }
+
+            .metric-time {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-top: 0.75rem;
+            }
+
+            .btn-minimal {
+                background-color: var(--accent);
+                color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                padding: 0.85rem 1.5rem;
+                font-size: 0.95rem;
+                font-weight: 500;
+                width: 100%;
+                transition:
+                    opacity 0.15s ease,
+                    transform 0.15s ease;
+            }
+
+            .btn-minimal:hover:not(:disabled) {
+                background-color: #000000;
+                color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+            .btn-minimal:active:not(:disabled) {
+                transform: translateY(0);
+            }
+
+            .btn-minimal:disabled {
+                opacity: 0.6;
+                color: #ffffff;
+            }
+
+            /* Detalles técnicos discretos y colapsables */
+            details.trace-details {
+                margin-top: 1.5rem;
+                border-top: 1px solid var(--border);
+                padding-top: 1rem;
+            }
+
+            details.trace-details summary {
+                list-style: none;
+                cursor: pointer;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                user-select: none;
+            }
+
+            details.trace-details summary::-webkit-details-marker {
+                display: none;
+            }
+
+            details.trace-details summary:hover {
+                color: var(--text-main);
+            }
+
+            .trace-grid {
+                margin-top: 0.85rem;
+                display: grid;
+                gap: 0.5rem;
+                font-size: 0.78rem;
+            }
+
+            .trace-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                color: var(--text-muted);
+            }
+
+            .trace-row code {
+                color: var(--text-main);
+                background: #f3f4f6;
+                padding: 0.1rem 0.4rem;
+                border-radius: 4px;
+                font-size: 0.75rem;
+            }
+
+            .error-pill {
+                margin-top: 1rem;
+                padding: 0.75rem 1rem;
+                border-radius: 10px;
+                background-color: #fef2f2;
+                color: #991b1b;
+                font-size: 0.82rem;
+                line-height: 1.4;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="app-shell">
+            <div class="minimal-card text-center">
+                <div class="eyebrow">Consumo Energético · IA</div>
+
+                <!-- Zona central del resultado -->
+                <div class="metric-area" aria-live="polite">
+                    <div id="placeholderState">
+                        <div class="metric-placeholder">—</div>
+                        <div class="metric-time">Listo para calcular</div>
+                    </div>
+
+                    <div id="resultState" class="d-none">
+                        <div id="predictionValue" class="metric-number">
+                            0,00
+                        </div>
+                        <div id="timestampText" class="metric-time"></div>
+                    </div>
+                </div>
+
+                <!-- Botón único de acción -->
+                <button
+                    id="predictBtn"
+                    type="button"
+                    class="btn btn-minimal d-flex align-items-center justify-content-center gap-2"
+                    onclick="predict()"
+                >
+                    <span
+                        id="btnSpinner"
+                        class="spinner-border spinner-border-sm d-none"
+                        role="status"
+                        aria-hidden="true"
+                    ></span>
+                    <span id="btnLabel">Solicitar predicción</span>
+                </button>
+
+                <!-- Mensaje de error minimalista -->
+                <div
+                    id="errorBox"
+                    class="error-pill d-none text-start"
+                    role="alert"
+                ></div>
+
+                <!-- Trazabilidad oculta hasta que se quiera consultar -->
+                <details
+                    id="traceSection"
+                    class="trace-details d-none text-start"
+                >
+                    <summary>
+                        <span>Trazabilidad de ejecución</span>
+                        <span>+</span>
+                    </summary>
+                    <div class="trace-grid">
+                        <div class="trace-row">
+                            <span>dataId</span>
+                            <code id="dataIdVal">—</code>
+                        </div>
+                        <div class="trace-row">
+                            <span>predictionId</span>
+                            <code id="predictionIdVal">—</code>
+                        </div>
+                        <div class="trace-row">
+                            <span>Valor exacto</span>
+                            <code id="exactVal">—</code>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </main>
+
+        <script>
+            function formatLocalDate(isoString) {
+                if (!isoString) return "";
+                const date = new Date(isoString);
+                if (Number.isNaN(date.getTime())) return isoString;
+
+                return new Intl.DateTimeFormat(navigator.language || "es-ES", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                }).format(date);
+            }
+
+            function setLoading(loading) {
+                const btn = document.getElementById("predictBtn");
+                const spinner = document.getElementById("btnSpinner");
+                const label = document.getElementById("btnLabel");
+                const errorBox = document.getElementById("errorBox");
+
+                btn.disabled = loading;
+                spinner.classList.toggle("d-none", !loading);
+                label.textContent = loading
+                    ? "Calculando..."
+                    : "Solicitar predicción";
+
+                if (loading) {
+                    errorBox.classList.add("d-none");
+                }
+            }
+
+            async function predict() {
+                setLoading(true);
+
+                try {
+                    const response = await fetch(
+                        "http://localhost:8080/executions",
+                        {
+                            method: "POST",
+                        },
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `Error HTTP ${response.status} al comunicarse con el orquestador.`,
+                        );
+                    }
+
+                    const data = await response.json();
+
+                    if (typeof data.prediction !== "number") {
+                        throw new Error(
+                            "Respuesta inválida del servicio de predicción.",
+                        );
+                    }
+
+                    // Formatear predicción a 2 decimales
+                    const formatted = data.prediction.toLocaleString(
+                        navigator.language || "es-ES",
+                        {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                        },
+                    );
+
+                    document.getElementById("predictionValue").textContent =
+                        formatted;
+                    document.getElementById("timestampText").textContent =
+                        formatLocalDate(data.timestamp);
+                    document.getElementById("dataIdVal").textContent =
+                        data.dataId || "—";
+                    document.getElementById("predictionIdVal").textContent =
+                        data.predictionId || "—";
+                    document.getElementById("exactVal").textContent = String(
+                        data.prediction,
+                    );
+
+                    document
+                        .getElementById("placeholderState")
+                        .classList.add("d-none");
+                    document
+                        .getElementById("resultState")
+                        .classList.remove("d-none");
+                    document
+                        .getElementById("traceSection")
+                        .classList.remove("d-none");
+                } catch (err) {
+                    const errorBox = document.getElementById("errorBox");
+                    errorBox.textContent =
+                        err instanceof TypeError
+                            ? "Sin conexión con localhost:8080. Revisa que los contenedores estén levantados."
+                            : err.message;
+                    errorBox.classList.remove("d-none");
+                } finally {
+                    setLoading(false);
+                }
+            }
+        </script>
+    </body>
+</html>
